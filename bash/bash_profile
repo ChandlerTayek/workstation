@@ -1,0 +1,25 @@
+# shellcheck shell=bash
+# ~/.bash_profile: macOS only. Terminal and VS Code open login shells, which
+# read this file instead of ~/.bashrc. Linux keeps using ~/.profile.
+
+# Homebrew on PATH (Apple Silicon, then Intel)
+for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  [ -x "$b" ] && eval "$("$b" shellenv)" && break
+done
+unset b
+
+# GNU date, ls, xargs, grep ahead of the BSD versions, so the shell
+# config behaves the same as on Linux
+if [ -n "${HOMEBREW_PREFIX:-}" ]; then
+  for pkg in coreutils findutils grep; do
+    d="$HOMEBREW_PREFIX/opt/$pkg/libexec/gnubin"
+    [ -d "$d" ] && PATH="$d:$PATH"
+  done
+  unset pkg d
+  export PATH
+fi
+
+# shellcheck source=/dev/null
+[ -f ~/.profile ] && . ~/.profile
+# shellcheck source=/dev/null
+[ -f ~/.bashrc ] && . ~/.bashrc

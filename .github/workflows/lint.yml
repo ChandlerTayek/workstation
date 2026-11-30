@@ -17,5 +17,6 @@ jobs:
           shellcheck --severity=info \
             install.sh \
             bash/bashrc \
+            bash/bash_profile \
             bash/bashrc.local.example \
             bash/bashrc.d/*.sh

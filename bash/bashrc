@@ -75,7 +75,7 @@ xterm*|rxvt*)
 esac
 
 # enable color support of ls and also add handy aliases
-if [ -x /usr/bin/dircolors ]; then
+if command -v dircolors >/dev/null; then
     if [ -r ~/.dircolors ]; then
         eval "$(dircolors -b ~/.dircolors)"
     else
@@ -122,6 +122,9 @@ if ! shopt -oq posix; then
   elif [ -f /etc/bash_completion ]; then
     # shellcheck source=/dev/null
     . /etc/bash_completion
+  elif [ -n "${HOMEBREW_PREFIX:-}" ] && [ -r "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh" ]; then
+    # shellcheck source=/dev/null
+    . "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh"
   fi
 fi
 

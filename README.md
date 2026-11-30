@@ -8,7 +8,7 @@
   <img src="https://github.com/ChandlerTayek/workstation/actions/workflows/lint.yml/badge.svg" alt="lint">
 </p>
 
-My development environment for platform engineering on Ubuntu (WSL): shell configuration, pinned CLI tools, and VS Code setup, installable on a new machine with one command. 🚀
+My development environment for platform engineering on Ubuntu (WSL) and macOS: shell configuration, pinned CLI tools, and VS Code setup, installable on a new machine with one command. 🚀
 
 ## 📦 What's included
 
@@ -45,6 +45,8 @@ cd ~/projects/workstation
 ```
 
 The installer links the config files into your home folder, installs apt packages (direnv, gh, trivy, acli), the AWS CLI, mise and its tools, fzf, and the WSL side VS Code extensions. It also adds mise's shims to your `PATH` in `~/.profile`, so editors and other background programs can find the mise tools. It's safe to re-run: tools already present are skipped and correct links are left alone. Don't move the repo after installing, since the symlinks point to its path.
+
+> 🍎 **On macOS**, the installer uses Homebrew instead (installing it first if needed). It also installs a modern bash and makes it your login shell, links `~/.bash_profile` so Terminal loads `~/.bashrc`, and puts the GNU versions of `date`, `ls`, `xargs`, and `grep` ahead of the BSD ones so the shell config behaves the same as on Linux. Quit and reopen Terminal afterwards.
 
 > 🛟 **Existing files are backed up, not deleted.** If a file like `~/.bashrc` already exists, it's renamed to `~/.bashrc.bak.<timestamp>` before the link is created. At the end, the installer lists every backup and asks whether to delete them. The default is no, so compare them first with `diff` if you're unsure.
 
